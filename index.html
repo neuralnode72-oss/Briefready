@@ -1,1 +1,194 @@
 <!-- Briefready main HTML file   -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Turn vague client requests into clear project briefs.">
+  <title>BRIEFREADY — Clarity before commitment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark">B</span> BRIEFREADY
+  </a>
+  <span class="tagline">NO QUOTE. NO “CONFIRMED.”</span>
+  <button id="sampleBtn" class="btn btn-ghost">Load sample</button>
+</header>
+
+<main id="top" class="shell">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">CLARITY BEFORE COMMITMENT</p>
+      <h1>Turn vague requests<br>into <span>clear briefs.</span></h1>
+      <p class="hero-text">
+        Paste a client's request. BRIEFREADY finds what is
+        confirmed, unclear and missing, with proof from
+        the original words.
+      </p>
+      <div class="hero-pills">
+        <span>✦ Proof first</span>
+        <span>✦ Editable</span>
+        <span>✦ Private by design</span>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="orb orb-one"></div>
+      <div class="orb orb-two"></div>
+      <div class="document-art">
+        <div class="doc-head"></div>
+        <i></i><i></i><i></i>
+        <div class="doc-check">✓</div>
+      </div>
+      <div class="spark">✳</div>
+    </div>
+  </section>
+
+  <section class="workspace">
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">01 / INPUT</p>
+        <h2>Start with the request</h2>
+      </div>
+      <span class="privacy">● Stays in your browser</span>
+    </div>
+
+    <label class="field-label" for="requestInput">
+      CLIENT REQUEST
+    </label>
+
+    <textarea id="requestInput"
+      placeholder="Example: I need a modern website for my bakery quickly.">
+    </textarea>
+
+    <div class="input-footer">
+      <span id="charCount">0 characters</span>
+      <button id="analyseBtn" class="btn btn-primary">
+        Analyse request →
+      </button>
+    </div>
+
+    <p id="inputError" class="error"></p>
+
+  </section>
+
+  <section id="results" class="results hidden">
+
+<section class="risk-section">
+    <h2>Project Risk Detection</h2>
+    <p>Potential problems identified in the client request.</p>
+
+    <div id="riskResults">
+        <!-- Risk cards will appear here -->
+    </div>
+</section>
+
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">02 / REVIEW</p>
+        <h2>Your clarity report</h2>
+        <p class="muted">
+          Select any finding to see its exact proof.
+        </p>
+      </div>
+      <button id="reanalyzeBtn" class="btn btn-light">
+        ↻ Re-analyse
+      </button>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="review-grid">
+
+      <article class="panel">
+        <div class="panel-title">
+          <h3>Original request</h3>
+        </div>
+        <div id="sourceText" class="source-text"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-title">
+          <h3>What we found</h3>
+          <span id="findingCount"></span>
+        </div>
+        <div id="findings"></div>
+      </article>
+
+    </div>
+
+    <div class="section-heading lower-heading">
+      <h2>Your editable project brief</h2>
+      <button id="copyBriefBtn" class="btn btn-primary">
+        Copy brief ↗
+      </button>
+    </div>
+
+    <div class="brief-grid">
+
+      <article class="panel">
+        <h3>Project brief</h3>
+        <textarea id="briefOutput" class="brief-editor"></textarea>
+
+        <div class="brief-actions">
+          <button id="saveBtn" class="btn btn-light">
+            Save draft
+          </button>
+          <span id="saveStatus">Drafts stored on device.</span>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h3>Deliverables checklist</h3>
+        <div id="checklist"></div>
+      </article>
+
+    </div>
+
+    <div class="section-heading lower-heading">
+      <h2>Questions to ask the client</h2>
+    </div>
+
+    <div id="questions" class="questions-list"></div>
+
+    <section class="panel answer-panel">
+      <h3>Got a reply from the client?</h3>
+
+      <textarea id="clientReply"
+        placeholder="Paste client's answer here...">
+      </textarea>
+
+      <div class="answer-footer">
+        <button id="addReplyBtn" class="btn btn-primary">
+          Add reply & update ↗
+        </button>
+      </div>
+    </section>
+
+    <div id="conflicts" class="conflict-box hidden"></div>
+
+    <div class="final-note">
+      <strong>Human approval required.</strong>
+      You decide what is actually agreed.
+      Nothing is automatically quoted or confirmed.
+    </div>
+
+  </section>
+
+  <footer>
+    <span>BRIEFREADY</span>
+    <span>Built for clearer collaboration.</span>
+    <span>© 2026</span>
+  </footer>
+
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
